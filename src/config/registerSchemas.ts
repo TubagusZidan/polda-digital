@@ -14,6 +14,69 @@ export interface RegisterColumnDef {
  * Buku yang belum memiliki konfigurasi khusus menggunakan kolom standar.
  */
 export const CUSTOM_BOOK_SCHEMAS: Partial<Record<RegisterBookCode, RegisterColumnDef[]>> = {
+  'B.01': [
+    {
+      key: 'nomorLp',
+      label: 'No. L.P',
+      group: 'LAPORAN POLISI',
+      required: true,
+      placeholder: 'Contoh: LP/B/112/XII/2026/SPKT.DITRESKRIMUM/POLDA BANTEN',
+    },
+    {
+      key: 'tanggalLp',
+      label: 'Tanggal',
+      group: 'LAPORAN POLISI',
+      placeholder: 'Contoh: 22 Desember 2026',
+    },
+    {
+      key: 'pelaporNama',
+      label: 'Nama',
+      group: 'PELAPOR',
+      placeholder: 'Nama lengkap pelapor',
+    },
+    {
+      key: 'pelaporJk',
+      label: 'Lk/Pr',
+      group: 'PELAPOR',
+      placeholder: 'Lk / Pr',
+    },
+    {
+      key: 'pelaporUmur',
+      label: 'Umur',
+      group: 'PELAPOR',
+      placeholder: 'Contoh: 35 Th',
+    },
+    {
+      key: 'pelaporAlamat',
+      label: 'Alamat',
+      group: 'PELAPOR',
+      multiline: true,
+      placeholder: 'Alamat lengkap pelapor...',
+    },
+    {
+      key: 'uraianSingkatKejadian',
+      label: 'Uraian Singkat Kejadian',
+      multiline: true,
+      placeholder: 'Uraian singkat kronologis kejadian...',
+    },
+    {
+      key: 'pasalYangDilanggar',
+      label: 'Pasal Yang Dilanggar',
+      placeholder: 'Contoh: Pasal 363 KUHP',
+    },
+    {
+      key: 'tersangka',
+      label: 'Tersangka',
+      multiline: true,
+      placeholder: 'Nama & identitas tersangka (atau dalam lidik)',
+    },
+    {
+      key: 'keterangan',
+      label: 'Keterangan',
+      multiline: true,
+      placeholder: 'Keterangan tambahan...',
+    },
+  ],
   'B.03': [
     {
       key: 'tanggal',
@@ -808,6 +871,39 @@ export const CUSTOM_BOOK_SCHEMAS: Partial<Record<RegisterBookCode, RegisterColum
       label: 'Keterangan',
       multiline: true,
       placeholder: 'Keterangan tambahan...',
+    },
+  ],
+  'B.18': [
+    {
+      key: 'tanggal',
+      label: 'TANGGAL',
+      placeholder: 'YYYY-MM-DD',
+    },
+    {
+      key: 'nomorSurat',
+      label: 'Nomor Surat',
+      placeholder: 'Contoh: B/18/1839/XII/2026',
+    },
+    {
+      key: 'kepada',
+      label: 'Kepada',
+      placeholder: 'Nama penerima SP2HP (Pelapor / Kuasa Hukum)',
+    },
+    {
+      key: 'perihal',
+      label: 'Perihal',
+      placeholder: 'Contoh: SP2HP Ke-1 / Pemberitahuan Perkembangan Hasil Penyidikan',
+    },
+    {
+      key: 'nomorLp',
+      label: 'LAPORAN POLISI',
+      required: true,
+      placeholder: 'Contoh: LP/B/16/I/2026/SPKT.DITRESKRIMUM/POLDA BANTEN',
+    },
+    {
+      key: 'penyidik',
+      label: 'PENYIDIK',
+      placeholder: 'Subdit / Unit / Nama Penyidik (cth: Sub 3 Unit 3)',
     },
   ],
   'B.19': [

@@ -443,7 +443,44 @@ export const RegisterBookView: React.FC<RegisterBookViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                {selectedBook === 'B.03' ? (
+                {selectedBook === 'B.01' ? (
+                  <>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                      <th rowSpan={2} className="py-2.5 px-3 border-r border-slate-200 text-center w-12">
+                        No
+                      </th>
+                      <th colSpan={2} className="py-2 px-4 border-r border-slate-200 text-center">
+                        LAPORAN POLISI
+                      </th>
+                      <th colSpan={4} className="py-2 px-4 border-r border-slate-200 text-center">
+                        PELAPOR
+                      </th>
+                      <th rowSpan={2} className="py-2.5 px-4 border-r border-slate-200 min-w-[210px]">
+                        Uraian Singkat Kejadian
+                      </th>
+                      <th rowSpan={2} className="py-2.5 px-4 border-r border-slate-200 min-w-[160px]">
+                        Pasal Yang Dilanggar
+                      </th>
+                      <th rowSpan={2} className="py-2.5 px-4 border-r border-slate-200 min-w-[160px]">
+                        Tersangka
+                      </th>
+                      <th rowSpan={2} className="py-2.5 px-4 border-r border-slate-200 min-w-[160px]">
+                        Keterangan
+                      </th>
+                      <th rowSpan={2} className="py-2.5 px-4 text-right whitespace-nowrap">
+                        Aksi
+                      </th>
+                    </tr>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                      <th className="py-2 px-4 border-r border-slate-200 min-w-[180px]">No. L.P</th>
+                      <th className="py-2 px-4 border-r border-slate-200 min-w-[120px]">Tanggal</th>
+                      <th className="py-2 px-4 border-r border-slate-200 min-w-[150px]">Nama</th>
+                      <th className="py-2 px-3 border-r border-slate-200 text-center w-16">Lk/Pr</th>
+                      <th className="py-2 px-3 border-r border-slate-200 text-center w-16">Umur</th>
+                      <th className="py-2 px-4 border-r border-slate-200 min-w-[180px]">Alamat</th>
+                    </tr>
+                  </>
+                ) : selectedBook === 'B.03' ? (
                   <>
                     <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                       <th rowSpan={2} className="py-2.5 px-3 border-r border-slate-200 text-center w-14">
@@ -905,10 +942,17 @@ export const RegisterBookView: React.FC<RegisterBookViewProps> = ({
                         (col.key === 'tanggal' ||
                         col.key === 'tanggalSuratPermintaan' ||
                         col.key === 'tanggalBerkasPerkara' ||
-                        col.key === 'tanggalPenerimaanBp'
+                        col.key === 'tanggalPenerimaanBp' ||
+                        col.key === 'tanggalLp'
                           ? item.tanggal
-                          : col.key === 'penyidik'
-                            ? item.penyidik
+                          : col.key === 'pelaporNama'
+                            ? item.pelapor
+                            : col.key === 'tersangka'
+                              ? item.terlapor
+                              : col.key === 'pasalYangDilanggar'
+                                ? item.pasal
+                                : col.key === 'penyidik'
+                                  ? item.penyidik
                             : col.key === 'keterangan'
                               ? item.keterangan
                               : col.key === 'spSidik' ||

@@ -238,9 +238,17 @@ function getRegisterExportData(entries: RegisterEntry[], bookLabel: string) {
       ...schema.map((col) => {
         const val = r.extraFields?.[col.key];
         if (val !== undefined && val !== '') return String(val);
-        if (col.key === 'tanggal' || col.key === 'tanggalBerkasPerkara' || col.key === 'tanggalPenerimaanBp') {
+        if (
+          col.key === 'tanggal' ||
+          col.key === 'tanggalBerkasPerkara' ||
+          col.key === 'tanggalPenerimaanBp' ||
+          col.key === 'tanggalLp'
+        ) {
           return String(r.tanggal || '');
         }
+        if (col.key === 'pelaporNama') return String(r.pelapor || '');
+        if (col.key === 'tersangka') return String(r.terlapor || '');
+        if (col.key === 'pasalYangDilanggar') return String(r.pasal || '');
         if (col.key === 'penyidik') return String(r.penyidik || '');
         if (col.key === 'keterangan') return String(r.keterangan || '');
         if (
@@ -277,6 +285,77 @@ export function exportRegistersToExcel(
 ): void {
   const stamp = new Date().toISOString().slice(0, 10);
   const { headers, rows, schema } = getRegisterExportData(entries, bookLabel);
+
+  if (schema && bookLabel === 'B.01') {
+    const row1 = [
+      'No',
+      'LAPORAN POLISI',
+      '',
+      'PELAPOR',
+      '',
+      '',
+      '',
+      'Uraian Singkat Kejadian',
+      'Pasal Yang Dilanggar',
+      'Tersangka',
+      'Keterangan',
+    ];
+    const row2 = [
+      '',
+      'No. L.P',
+      'Tanggal',
+      'Nama',
+      'Lk/Pr',
+      'Umur',
+      'Alamat',
+      '',
+      '',
+      '',
+      '',
+    ];
+    const aoa: Array<Array<string | number>> = [row1, row2, ...rows];
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+    ws['!merges'] = [
+      { s: { r: 0, c: 0 }, e: { r: 1, c: 0 } },
+      { s: { r: 0, c: 1 }, e: { r: 0, c: 2 } },
+      { s: { r: 0, c: 3 }, e: { r: 0, c: 6 } },
+      { s: { r: 0, c: 7 }, e: { r: 1, c: 7 } },
+      { s: { r: 0, c: 8 }, e: { r: 1, c: 8 } },
+      { s: { r: 0, c: 9 }, e: { r: 1, c: 9 } },
+      { s: { r: 0, c: 10 }, e: { r: 1, c: 10 } },
+    ];
+
+    const range = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+    for (let r = range.s.r; r <= range.e.r; r++) {
+      for (let c = range.s.c; c <= range.e.c; c++) {
+        const addr = XLSX.utils.encode_cell({ r, c });
+        const cell = ws[addr];
+        if (!cell) continue;
+        cell.t = 's';
+        cell.z = '@';
+      }
+    }
+
+    ws['!cols'] = [
+      { wch: 6 },
+      { wch: 28 },
+      { wch: 16 },
+      { wch: 22 },
+      { wch: 8 },
+      { wch: 10 },
+      { wch: 28 },
+      { wch: 34 },
+      { wch: 24 },
+      { wch: 24 },
+      { wch: 26 },
+    ];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Register B.01');
+    XLSX.writeFile(wb, filename || `buku-register-b.01-${stamp}.xlsx`);
+    return;
+  }
 
   if (schema && bookLabel === 'B.03') {
     const row1 = [
@@ -964,6 +1043,79 @@ export function exportRegistersToPdf(
 ): void {
   const stamp = new Date().toISOString().slice(0, 10);
   const { headers, rows, schema } = getRegisterExportData(entries, bookLabel);
+
+  if (schema && bookLabel === 'B.01') {
+    const doc = new jsPDF({
+      orientation: 'landscape',
+      unit: 'mm',
+      format: 'a4',
+    });
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(10, 22, 40);
+    doc.text('KEPOLISIAN NEGARA REPUBLIK INDONESIA — POLDA BANTEN', 14, 13);
+
+    doc.setFontSize(13);
+    doc.text('BUKU REGISTER B.01 (LAPORAN POLISI)', 14, 19.5);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(80, 90, 105);
+    doc.text(
+      `Total ${entries.length} entri tercatat • Diunduh: ${new Date().toLocaleString('id-ID')}`,
+      14,
+      25
+    );
+
+    const b01Head: RowInput[] = [
+      [
+        { content: 'No', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
+        { content: 'LAPORAN POLISI', colSpan: 2, styles: { halign: 'center' } },
+        { content: 'PELAPOR', colSpan: 4, styles: { halign: 'center' } },
+        { content: 'Uraian Singkat Kejadian', rowSpan: 2, styles: { valign: 'middle' } },
+        { content: 'Pasal Yang Dilanggar', rowSpan: 2, styles: { valign: 'middle' } },
+        { content: 'Tersangka', rowSpan: 2, styles: { valign: 'middle' } },
+        { content: 'Keterangan', rowSpan: 2, styles: { valign: 'middle' } },
+      ],
+      [
+        { content: 'No. L.P', styles: { halign: 'center' } },
+        { content: 'Tanggal', styles: { halign: 'center' } },
+        { content: 'Nama', styles: { halign: 'center' } },
+        { content: 'Lk/Pr', styles: { halign: 'center' } },
+        { content: 'Umur', styles: { halign: 'center' } },
+        { content: 'Alamat', styles: { halign: 'center' } },
+      ],
+    ];
+
+    autoTable(doc, {
+      startY: 29,
+      head: b01Head,
+      body: rows.map((r) => r.map((v) => String(v ?? ''))),
+      theme: 'grid',
+      styles: {
+        fontSize: 7,
+        cellPadding: 1.8,
+        overflow: 'linebreak',
+        textColor: [15, 23, 42],
+        lineColor: [203, 213, 225],
+        lineWidth: 0.2,
+      },
+      headStyles: {
+        fillColor: [10, 22, 40],
+        textColor: [232, 207, 120],
+        fontStyle: 'bold',
+        fontSize: 7,
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252],
+      },
+      margin: { left: 12, right: 12, top: 14, bottom: 14 },
+    });
+
+    doc.save(filename || `buku-register-b.01-${stamp}.pdf`);
+    return;
+  }
 
   if (schema && bookLabel === 'B.03') {
     const doc = new jsPDF({
