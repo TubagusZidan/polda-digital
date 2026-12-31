@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// ==============================================================================
+// FIREBASE STORAGE SECURITY RULES — SIP-ARSIP BINOPS DITRESKRIMUM POLDA BANTEN
+// Akses unggah, lihat, unduh, dan hapus dikunci HANYA untuk 1 pemegang arsip resmi.
+// ==============================================================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthorizedOfficer() {
+      return request.auth != null
+        && request.auth.token.email == 'binopskrimumbanten@gmail.com';
+      // OPSIONAL (disarankan di produksi):
+      // tambahkan -> && request.auth.token.email_verified == true
+    }
+
+    function isAllowedSize(mediaType) {
+      return (mediaType == 'video' && request.resource.size <= 100 * 1024 * 1024)
+        || (mediaType != 'video' && request.resource.size <= 25 * 1024 * 1024);
+    }
+
+    function isAllowedMimeType() {
+      return request.resource.contentType.matches('image/.*')
+        || request.resource.contentType.matches('video/.*')
+        || request.resource.contentType.matches('application/pdf')
+        || request.resource.contentType.matches('application/msword')
+        || request.resource.contentType.matches('application/vnd\\.openxmlformats-officedocument\\..*')
+        || request.resource.contentType.matches('application/vnd\\.ms-.*')
+        || request.resource.contentType.matches('application/zip')
+        || request.resource.contentType.matches('application/x-rar-compressed')
+        || request.resource.contentType.matches('application/x-7z-compressed')
+        || request.resource.contentType.matches('text/plain')
+        || request.resource.contentType.matches('text/csv');
+    }
+
+    // Direktori arsip berdasarkan jenis media: archives/{mediaType}/{fileName}
+    match /archives/{mediaType}/{fileName} {
+      allow read: if isAuthorizedOfficer();
+      allow create: if isAuthorizedOfficer()
+        && mediaType in ['dokumen', 'foto', 'video', 'file']
+        && isAllowedSize(mediaType)
+        && isAllowedMimeType();
+      allow update: if false;
+      allow delete: if isAuthorizedOfficer();
+    }
+
+    // Tolak semua jalur lain secara default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

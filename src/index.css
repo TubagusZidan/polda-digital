@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #060e1a;
+  --color-navy-900: #0a1628;
+  --color-navy-850: #0f1f38;
+  --color-navy-800: #142847;
+  --color-navy-700: #1e3a64;
+
+  --color-gold-600: #a67c14;
+  --color-gold-500: #c59b27;
+  --color-gold-400: #d9b441;
+  --color-gold-300: #e8cf78;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f4f6fa;
+    color: #0f172a;
+  }
+}
+
+/* Subtle tactical blueprint grid for the login hero panel */
+.bg-police-grid {
+  background-image:
+    linear-gradient(to right, rgba(197, 155, 39, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 155, 39, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle institutional police grid for the main light workspace */
+.bg-police-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 31, 56, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 31, 56, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Thin custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+}
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 155, 39, 0.5);
+}
+
+/* Modal / panel entrance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.22s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out forwards;
+}
